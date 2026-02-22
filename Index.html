@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>write_by_mohd_Af_07</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: black;
+            color: #e0e0e0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-top: 30px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #8a2be2;
+        }
+
+        p {
+            font-style: italic;
+            color: #bbbbbb;
+        }
+
+        textarea {
+            width: 80%;
+            height: 120px;
+            background: #111;
+            color: white;
+            border: 1px solid #8a2be2;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #8a2be2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5d1aa3;
+            box-shadow: 0 0 15px #8a2be2;
+        }
+
+        .quote-box {
+            margin-top: 40px;
+            padding-bottom: 50px;
+        }
+
+        .quote {
+            background: rgba(138, 43, 226, 0.1);
+            border-left: 3px solid #8a2be2;
+            margin: 20px auto;
+            padding: 15px;
+            width: 70%;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: left;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✍ write_by_mohd_Af_07</h1>
+    <p>Where darkness turns into poetry...</p>
+
+    <textarea id="quoteInput" placeholder="Write your dark thoughts here..."></textarea><br>
+    <button onclick="addQuote()">Post</button>
+
+    <div class="quote-box" id="quotes"></div>
+
+    <footer>
+        © 2026 write_by_mohd_Af_07 | Dark Poetic Space
+    </footer>
+
+    <script>
+        function loadQuotes() {
+            let quotes = JSON.parse(localStorage.getItem("darkQuotes")) || [];
+            let quoteBox = document.getElementById("quotes");
+            quoteBox.innerHTML = "";
+            quotes.forEach(q => {
+                let div = document.createElement("div");
+                div.className = "quote";
+                div.innerText = "“ " + q + " ”";
+                quoteBox.appendChild(div);
+            });
+        }
+
+        function addQuote() {
+            let input = document.getElementById("quoteInput");
+            let quoteText = input.value;
+            if (quoteText.trim() === "") return;
+
+            let quotes = JSON.parse(localStorage.getItem("darkQuotes")) || [];
+            quotes.unshift(quoteText);
+            localStorage.setItem("darkQuotes", JSON.stringify(quotes));
+            input.value = "";
+            loadQuotes();
+        }
+
+        loadQuotes();
+    </script>
+
+</body>
+</html>
